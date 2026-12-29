@@ -119,3 +119,14 @@ export function steamLink(w: LinkableSkin): string {
   const hashName = `${w.stattrak ? 'StatTrak™ ' : ''}${w.name} (${w.exterior})`;
   return `https://steamcommunity.com/market/listings/730/${encodeURIComponent(hashName)}`;
 }
+
+// CSFloat search. Prices are in cents, same as their API.
+export function csfloatLink(w: LinkableSkin): string {
+  const q = new URLSearchParams();
+  q.set('market_hash_name', `${w.stattrak ? 'StatTrak™ ' : ''}${w.name} (${w.exterior})`);
+  q.set('sort_by', 'lowest_price');
+  q.set('type', 'buy_now');
+  q.set('max_price', String(Math.round(w.maxPrice * 100)));
+  if (w.maxFloat != null) q.set('max_float', String(w.maxFloat));
+  return `https://csfloat.com/search?${q.toString()}`;
+}

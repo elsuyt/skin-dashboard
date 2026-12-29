@@ -8,6 +8,8 @@ import { Sidebar } from './Sidebar';
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const bare = pathname === '/login';
+  // The phone app brings its own navigation and full-bleed background.
+  if (pathname === '/trade') return <main>{children}</main>;
 
   return (
     <>

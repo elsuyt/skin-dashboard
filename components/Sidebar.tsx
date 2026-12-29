@@ -13,12 +13,14 @@ import {
   ArrowRightStartOnRectangleIcon,
   Bars3Icon,
   XMarkIcon,
+  DevicePhoneMobileIcon,
 } from '@heroicons/react/24/outline';
 
 const SECTIONS = [
   {
     title: 'Watching',
     links: [
+      { href: '/trade', label: 'Trade-up app', icon: DevicePhoneMobileIcon },
       { href: '/', label: 'Best deals', icon: SparklesIcon },
       { href: '/watchlists', label: 'Watchlists', icon: ListBulletIcon },
       // Was a tab hidden inside Watchlists — split out 2026-09-30 because it

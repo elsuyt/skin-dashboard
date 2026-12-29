@@ -23,7 +23,9 @@ export async function proxy(req: NextRequest) {
     PUBLIC_PATHS.some((p) => pathname === p) ||
     SELF_AUTHED_PATHS.some((p) => pathname === p) ||
     pathname.startsWith('/_next') ||
-    pathname.startsWith('/favicon')
+    pathname.startsWith('/favicon') ||
+    // Home-screen icons + manifest: phones fetch these without the cookie.
+    /^\/trade\/(icon-\d+\.png|app\.webmanifest)$/.test(pathname)
   ) {
     return NextResponse.next();
   }

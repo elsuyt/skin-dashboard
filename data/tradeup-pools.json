@@ -1,0 +1,309 @@
+{
+ "inputs": {
+  "CZ75-Auto | Hydraulics": {
+   "rarity": "Restricted",
+   "min": 0,
+   "max": 1,
+   "collection": "The Spy Tech Collection"
+  },
+  "Nova | Smart Gun": {
+   "rarity": "Restricted",
+   "min": 0,
+   "max": 1,
+   "collection": "The Spy Tech Collection"
+  },
+  "P250 | Lotus Imprint": {
+   "rarity": "Restricted",
+   "min": 0,
+   "max": 1,
+   "collection": "The Arabesque Collection"
+  },
+  "Glock-18 | Ifrit Lattice": {
+   "rarity": "Restricted",
+   "min": 0,
+   "max": 1,
+   "collection": "The Arabesque Collection"
+  },
+  "AUG | Lapis Lazuli": {
+   "rarity": "Restricted",
+   "min": 0,
+   "max": 1,
+   "collection": "The Arabesque Collection"
+  },
+  "R8 Revolver | Banana Cannon": {
+   "rarity": "Restricted",
+   "min": 0,
+   "max": 1,
+   "collection": "The Revolution Collection"
+  },
+  "Five-SeveN | Hybrid": {
+   "rarity": "Restricted",
+   "min": 0,
+   "max": 1,
+   "collection": "The Kilowatt Collection"
+  },
+  "MAC-10 | Allure": {
+   "rarity": "Restricted",
+   "min": 0,
+   "max": 1,
+   "collection": "The Fracture Collection"
+  },
+  "MAC-10 | Button Masher": {
+   "rarity": "Restricted",
+   "min": 0,
+   "max": 1,
+   "collection": "The Snakebite Collection"
+  },
+  "G3SG1 | Dream Glade": {
+   "rarity": "Restricted",
+   "min": 0,
+   "max": 1,
+   "collection": "The Dreams & Nightmares Collection"
+  },
+  "R8 Revolver | Crazy 8": {
+   "rarity": "Restricted",
+   "min": 0,
+   "max": 1,
+   "collection": "The Recoil Collection"
+  },
+  "Dual Berettas | Flora Carnivora": {
+   "rarity": "Restricted",
+   "min": 0,
+   "max": 1,
+   "collection": "The Recoil Collection"
+  },
+  "Sawed-Off | Apocalypto": {
+   "rarity": "Restricted",
+   "min": 0,
+   "max": 1,
+   "collection": "The Prisma 2 Collection"
+  },
+  "SCAR-20 | Enforcer": {
+   "rarity": "Restricted",
+   "min": 0,
+   "max": 1,
+   "collection": "The Prisma 2 Collection"
+  },
+  "Nova | Ocular": {
+   "rarity": "Restricted",
+   "min": 0,
+   "max": 1,
+   "collection": "The Genesis Collection"
+  },
+  "SG 553 | Darkwing": {
+   "rarity": "Restricted",
+   "min": 0,
+   "max": 1,
+   "collection": "The Prisma 2 Collection"
+  },
+  "UMP-45 | Continuum": {
+   "rarity": "Restricted",
+   "min": 0,
+   "max": 1,
+   "collection": "The Genesis Collection"
+  },
+  "Dual Berettas | Angel Eyes": {
+   "rarity": "Restricted",
+   "min": 0,
+   "max": 1,
+   "collection": "The Genesis Collection"
+  },
+  "P2000 | Acid Etched": {
+   "rarity": "Restricted",
+   "min": 0,
+   "max": 1,
+   "collection": "The Prisma 2 Collection"
+  },
+  "MAC-10 | Cat Fight": {
+   "rarity": "Restricted",
+   "min": 0,
+   "max": 1,
+   "collection": "The Genesis Collection"
+  },
+  "MP9 | Urban Sovereign": {
+   "rarity": "Restricted",
+   "min": 0,
+   "max": 1,
+   "collection": "The Dead Hand Collection"
+  }
+ },
+ "pools": {
+  "The Spy Tech Collection": [
+   {
+    "skin": "M4A1-S | Fatal Glitch",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "skin": "USP-S | Spiral Glitch",
+    "min": 0,
+    "max": 1
+   }
+  ],
+  "The Arabesque Collection": [
+   {
+    "skin": "Desert Eagle | Eastern Enigma",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "skin": "M4A4 | Falak",
+    "min": 0,
+    "max": 1
+   }
+  ],
+  "The Revolution Collection": [
+   {
+    "skin": "AWP | Duality",
+    "min": 0,
+    "max": 0.8
+   },
+   {
+    "skin": "P2000 | Wicked Sick",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "skin": "UMP-45 | Wild Child",
+    "min": 0,
+    "max": 1
+   }
+  ],
+  "The Kilowatt Collection": [
+   {
+    "skin": "M4A1-S | Black Lotus",
+    "min": 0,
+    "max": 0.7
+   },
+   {
+    "skin": "Zeus x27 | Olympus",
+    "min": 0,
+    "max": 0.67
+   },
+   {
+    "skin": "USP-S | Jawbreaker",
+    "min": 0,
+    "max": 1
+   }
+  ],
+  "The Fracture Collection": [
+   {
+    "skin": "Glock-18 | Vogue",
+    "min": 0,
+    "max": 0.75
+   },
+   {
+    "skin": "M4A4 | Tooth Fairy",
+    "min": 0,
+    "max": 0.73
+   },
+   {
+    "skin": "XM1014 | Entombed",
+    "min": 0,
+    "max": 0.5
+   }
+  ],
+  "The Snakebite Collection": [
+   {
+    "skin": "Galil AR | Chromatic Aberration",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "skin": "MP9 | Food Chain",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "skin": "XM1014 | XOXO",
+    "min": 0,
+    "max": 0.9
+   }
+  ],
+  "The Dreams & Nightmares Collection": [
+   {
+    "skin": "Dual Berettas | Melondrama",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "skin": "FAMAS | Rapid Eye Movement",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "skin": "MP7 | Abyssal Apparition",
+    "min": 0,
+    "max": 1
+   }
+  ],
+  "The Recoil Collection": [
+   {
+    "skin": "AK-47 | Ice Coaled",
+    "min": 0,
+    "max": 0.77
+   },
+   {
+    "skin": "P250 | Visions",
+    "min": 0,
+    "max": 0.7
+   },
+   {
+    "skin": "Sawed-Off | Kiss♥Love",
+    "min": 0,
+    "max": 1
+   }
+  ],
+  "The Prisma 2 Collection": [
+   {
+    "skin": "AK-47 | Phantom Disruptor",
+    "min": 0,
+    "max": 0.65
+   },
+   {
+    "skin": "MAC-10 | Disco Tech",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "skin": "MAG-7 | Justice",
+    "min": 0,
+    "max": 1
+   }
+  ],
+  "The Genesis Collection": [
+   {
+    "skin": "AWP | Ice Coaled",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "skin": "Glock-18 | Mirror Mosaic",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "skin": "MP7 | Smoking Kills",
+    "min": 0,
+    "max": 1
+   }
+  ],
+  "The Dead Hand Collection": [
+   {
+    "skin": "AK-47 | Crane Flight",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "skin": "P250 | Kintsugi",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "skin": "P90 | Deathgaze",
+    "min": 0,
+    "max": 1
+   }
+  ]
+ }
+}

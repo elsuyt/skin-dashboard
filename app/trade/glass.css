@@ -156,6 +156,18 @@
 .tg-steam-prices .tg-price { text-align: left; margin-bottom: 4px; }
 .tg-steam-prices > div + div { text-align: right; }
 .tg-steam-prices > div + div dd { font-size: 17px; font-weight: 600; }
+.tg-steam-offers { list-style: none; margin: 12px 0 0; padding: 0; }
+.tg-steam-offers li + li { border-top: 1px solid rgb(255 255 255 / 0.1); }
+.tg-steam-offers a { display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 7px 0; color: inherit; text-decoration: none; font-variant-numeric: tabular-nums; }
+.tg-steam-offers a:active { opacity: 0.6; }
+.tg-steam-offers b { display: block; font-size: 16px; font-weight: 600; }
+.tg-steam-offers svg { flex: none; width: 18px; height: 18px; color: var(--soft); }
+.tg-steam-offers a[data-ok="true"] > svg:first-child { width: 24px; height: 24px; color: #fff; }
+.tg-steam-offers a[data-ok="false"] b { color: var(--soft); font-weight: 500; }
+.tg-steam-gap { flex: none; width: 24px; }
+.tg-steam-float { text-align: right; }
+.tg-steam-more { width: 100%; margin-top: 8px; }
+.tg-steam .tg-note a { display: inline-block; padding: 14px 0; color: #fff; text-decoration: underline; }
 
 .tg-tabs { position: fixed; z-index: 30; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 12px); translate: -50% 0; width: min(calc(100% - 28px), 420px); display: grid; grid-template-columns: repeat(5, 1fr); padding: 5px; border-radius: 999px; --glass: rgb(22 25 34 / 0.62); -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8); }
 .tg-refract { -webkit-backdrop-filter: url(#tg-lens) blur(9px) saturate(1.7); backdrop-filter: url(#tg-lens) blur(9px) saturate(1.7); --glass: rgb(22 25 34 / 0.76); }

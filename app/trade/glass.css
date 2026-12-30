@@ -145,13 +145,25 @@
 .tg-odds { display: block; height: 4px; margin-top: 7px; border-radius: 4px; background: rgb(255 255 255 / 0.14); overflow: hidden; }
 .tg-odds i { display: block; height: 100%; border-radius: 4px; background: #e58bf0; transform-origin: left; transition: transform 0.35s var(--spring); }
 
-.tg-tabs { position: fixed; z-index: 30; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 12px); translate: -50% 0; width: min(calc(100% - 28px), 420px); display: grid; grid-template-columns: repeat(4, 1fr); padding: 5px; border-radius: 999px; --glass: rgb(22 25 34 / 0.62); -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8); }
+.tg-steam-top { display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-bottom: 12px; }
+.tg-steam-top h2 { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+.tg-steam-list { margin-top: 14px; }
+.tg-steam { padding: 14px 16px 16px; }
+.tg-steam-row { display: flex; align-items: center; gap: 12px; }
+.tg-steam-row strong { font-size: 18px; font-weight: 700; }
+.tg-steam-prices { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-top: 12px; }
+.tg-steam-prices dt { font-size: 13px; color: var(--soft); margin-bottom: 5px; }
+.tg-steam-prices .tg-price { text-align: left; margin-bottom: 4px; }
+.tg-steam-prices > div + div { text-align: right; }
+.tg-steam-prices > div + div dd { font-size: 17px; font-weight: 600; }
+
+.tg-tabs { position: fixed; z-index: 30; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 12px); translate: -50% 0; width: min(calc(100% - 28px), 420px); display: grid; grid-template-columns: repeat(5, 1fr); padding: 5px; border-radius: 999px; --glass: rgb(22 25 34 / 0.62); -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8); }
 .tg-refract { -webkit-backdrop-filter: url(#tg-lens) blur(9px) saturate(1.7); backdrop-filter: url(#tg-lens) blur(9px) saturate(1.7); --glass: rgb(22 25 34 / 0.76); }
 .tg-tabs button { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 56px; background: none; border: 0; font-size: 12px; font-weight: 600; color: var(--soft); }
 .tg-tabs button[aria-current] { color: #fff; }
 .tg-tabs svg { width: 23px; height: 23px; }
 .tg-tabs b { position: absolute; top: 5px; left: calc(50% + 7px); min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px; background: #fff; color: #10131a; font-size: 12px; line-height: 19px; }
-.tg-tabs-thumb { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 4); border-radius: 999px; background: rgb(255 255 255 / 0.17); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4); transition: transform 0.36s var(--spring); }
+.tg-tabs-thumb { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 5); border-radius: 999px; background: rgb(255 255 255 / 0.17); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4); transition: transform 0.36s var(--spring); }
 .tg-lens { position: absolute; }
 
 .tg-toast { position: fixed !important; z-index: 40; left: 0; right: 0; margin: 0 auto !important; bottom: calc(env(safe-area-inset-bottom) + 96px); width: fit-content; max-width: min(calc(100% - 32px), 420px); padding: 13px 18px !important; font-size: 15px; --glass: rgb(24 27 36 / 0.96); opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity 0.2s, transform 0.3s var(--spring); }

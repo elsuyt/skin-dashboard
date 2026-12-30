@@ -27,6 +27,10 @@ export const GROUPS: Record<GroupKey, { label: string; exterior: string; has: (i
   mw: { label: 'Minimal Wear', exterior: 'Minimal Wear', has: (id) => id.endsWith('-minimal-wear-75') },
 };
 
+// Which contract an input skin belongs to; everything not Field-Tested is MW.
+export const isFieldTested = (name: string) =>
+  FT_IDS.has(`${name}-field-tested`.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
+
 export const WEARS = ['Factory New', 'Minimal Wear', 'Field-Tested', 'Well-Worn', 'Battle-Scarred'] as const;
 
 export const shortCollection = (c: string) => c.replace(/^The /, '').replace(/ Collection$/, '');

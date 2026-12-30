@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { BoltIcon, ClockIcon, ShoppingCartIcon, Squares2X2Icon } from '@heroicons/react/24/outline';
+import { BanknotesIcon, BoltIcon, ClockIcon, ShoppingCartIcon, Squares2X2Icon } from '@heroicons/react/24/outline';
 import { api } from '@/lib/api-client';
 import { GROUPS, INPUTS, TRADE_BOT, type GroupKey } from '@/lib/trade-groups';
 import type { PriceBook, Slot } from '@/lib/tradeup-math';
@@ -8,11 +8,13 @@ import type { WatchItem, WatchMatch, WatchlistState } from '@/lib/types';
 import { Segmented, ago } from './bits';
 import { LimitSheet, Snipe, type Row } from './Snipe';
 import { Builder } from './Builder';
+import { SteamTab } from './Steam';
 import { BoughtTab, CartTab } from './Tabs';
 
 const TABS = [
   { key: 'snipe', label: 'Snipe', icon: BoltIcon },
   { key: 'build', label: 'Trade-up', icon: Squares2X2Icon },
+  { key: 'steam', label: 'Steam', icon: BanknotesIcon },
   { key: 'cart', label: 'Cart', icon: ShoppingCartIcon },
   { key: 'bought', label: 'Bought', icon: ClockIcon },
 ] as const;
@@ -195,6 +197,7 @@ export function TradeApp() {
             book={prices?.prices ?? {}} images={prices?.images ?? {}}
             pricesNote={prices ? `Prices from ${ago(prices.asOf, now)}.` : priceError ? 'Outcome prices could not load.' : 'Loading prices.'} />
         )}
+        {data && tab === 'steam' && <SteamTab key={group} group={group} rows={rows} now={now} />}
         {data && tab === 'cart' && <CartTab items={cart} buying={data.buying} onRemove={remove} onCheckout={checkout} queued={queued} />}
         {data && tab === 'bought' && <BoughtTab purchases={purchases} events={data.events ?? []} now={now} />}
       </div>

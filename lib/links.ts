@@ -92,32 +92,38 @@ export function lisskinsLink(w: LinkableSkin): string {
   return `https://lis-skins.com/market/csgo/${prefix}${lisSlug(w.name)}-${lisSlug(w.exterior)}/?${q.toString()}`;
 }
 
-// Steam Community Market, by exact market_hash_name. This is a PATH segment,
-// so it is encodeURIComponent'd rather than built with URLSearchParams — the
-// latter would emit `+` for spaces, which is only correct in a query string.
+// Steam Community Market, by exact market_hash_name (a PATH segment, hence
+// encodeURIComponent), filtered to the watch's own wear, float and quality.
 //
-// Caveat worth knowing before "fixing" this (checked live 2026-09-09): Steam is
-// rolling out a grouped market UI, and under it every wear of a skin redirects
-// to ONE shared page (all five exteriors of M4A4 | Etch Lord, StatTrak or not,
-// answered with the same `/listings/730/G1810208D093004`), where the exterior
-// is a tab rather than part of the URL. So on the new UI this opens the right
-// skin but not necessarily the right wear.
+// Steam redirects that name to ONE page shared by every wear and StatTrak, but
+// keeps the query, so the filters pick the right variant (checked 2026-12-31).
+// `assetproperty` is Steam's float slider: base64 of a protobuf with property
+// id 2 (wear), float min, float max. It starts at the wear's own lower bound,
+// or a Field-Tested link would also list Minimal Wear and Factory New.
 //
-// The market SEARCH page was tried instead and is worse, not better: its
-// `category_730_Exterior[]=tag_WearCategory2` / `category_730_Quality[]=
-// tag_strange` params are honoured by Steam's own search data endpoint but
-// ignored by the new UI (verified — it rendered them with zero filters
-// checked), and it returns a grouped card with no per-wear price. The
-// hash-name URL at least still carries the full variant, so it lands exactly
-// right for anyone on the classic UI. Don't swap it for a search link.
-//
-// There is deliberately no price ceiling here. Steam has no max-price param,
-// and the watch's `maxPrice` is USD while these Steam wallets are PHP — a
-// number carried across would be wrong by ~61x. See the currency note in the
-// Desktop CLAUDE.md.
+// There is deliberately no price ceiling: the watch's `maxPrice` is USD while
+// these Steam wallets are PHP. See the currency note in the Desktop CLAUDE.md.
+const WEAR_RANGE: Record<string, [number, number]> = {
+  'Factory New': [0, 0.07], 'Minimal Wear': [0.07, 0.15], 'Field-Tested': [0.15, 0.38],
+  'Well-Worn': [0.38, 0.45], 'Battle-Scarred': [0.45, 1],
+};
+
+function steamFloatFilter(min: number, max: number): string {
+  const b = new DataView(new ArrayBuffer(12));
+  b.setUint16(0, 0x0802);
+  b.setUint8(2, 0x15);
+  b.setFloat32(3, min, true);
+  b.setUint8(7, 0x1d);
+  b.setFloat32(8, max, true);
+  return btoa(String.fromCharCode(...new Uint8Array(b.buffer)));
+}
+
 export function steamLink(w: LinkableSkin): string {
   const hashName = `${w.stattrak ? 'StatTrak™ ' : ''}${w.name} (${w.exterior})`;
-  return `https://steamcommunity.com/market/listings/730/${encodeURIComponent(hashName)}`;
+  const q = new URLSearchParams({ appid: '730', category_Quality: w.stattrak ? 'strange' : 'normal' });
+  const wear = WEAR_RANGE[w.exterior];
+  if (wear) q.set('assetproperty', steamFloatFilter(wear[0], Math.min(wear[1], w.maxFloat ?? 1)));
+  return `https://steamcommunity.com/market/listings/730/${encodeURIComponent(hashName)}?${q}`;
 }
 
 // CSFloat search. Prices are in cents, same as their API.

@@ -5,6 +5,7 @@ import { steamLink } from '@/lib/links';
 import { OVER, fits, inRange, type SteamListing, type SteamListings } from '@/lib/steam-listings';
 import type { GroupKey } from '@/lib/trade-groups';
 import type { Row } from './Snipe';
+import { SteamBuyer } from './SteamBuyer';
 import { SkinArt, ago, splitName, usd } from './bits';
 
 const BUSY_MS = 30_000; // Steam is often busy for a few seconds
@@ -63,6 +64,7 @@ export function SteamTab({ group, rows, now }: { group: GroupKey; rows: Row[]; n
 
   return (
     <section aria-labelledby="h-steam">
+      <SteamBuyer />
       <div className="tg-glass tg-steam-top">
         <div className="tg-grow">
           <h2 id="h-steam">{oldest ? `${total} ${total === 1 ? 'listing fits' : 'listings fit'}` : 'Steam listings'}</h2>
@@ -73,7 +75,7 @@ export function SteamTab({ group, rows, now }: { group: GroupKey; rows: Row[]; n
         </button>
       </div>
       {error && <p className="tg-glass tg-alert" role="alert">{error}</p>}
-      <p className="tg-foot">Shows every listing up to {OVER * 100}% above the lowest one. A tick means the float is under your limit. You buy on Steam, nothing is bought from here.</p>
+      <p className="tg-foot">Shows every listing up to {OVER * 100}% above the lowest one. A tick means the float is under your limit. Tap one to buy it yourself on Steam.</p>
       <div className="tg-stack tg-steam-list">
         {items.map(({ watch, hash, skin, range }) => {
           const { gun, skin: title } = splitName(watch.name);
@@ -122,9 +124,9 @@ export function SteamTab({ group, rows, now }: { group: GroupKey; rows: Row[]; n
               ) : (
                 <>
                   <p className="tg-note">{skin ? 'Nobody is selling this on Steam right now.' : busy ? 'Checking the listings' : tries < MAX_RETRIES ? 'Steam is limiting lookups. This loads by itself in a minute or so.' : 'Steam gave no answer. Tap refresh.'}</p>
-                  <div className="tg-actions"><a className="tg-btn" href={steamLink(watch)} target="_blank" rel="noreferrer">Open Steam <ArrowTopRightOnSquareIcon aria-hidden="true" /></a></div>
                 </>
               )}
+              <div className="tg-actions"><a className="tg-btn" href={steamLink(watch)} target="_blank" rel="noreferrer">{watch.maxFloat == null ? 'See all on Steam' : `All floats under ${watch.maxFloat}`} <ArrowTopRightOnSquareIcon aria-hidden="true" /></a></div>
             </article>
           );
         })}

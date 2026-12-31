@@ -298,7 +298,7 @@ export default function WatchlistsPage() {
                           <a href={lisskinsLink(w)} target="_blank" rel="noreferrer" title="Open this skin's LIS-Skins page (the slug is the only filter it accepts)" className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-primary">
                             LIS-Skins <ArrowTopRightOnSquareIcon className="h-3 w-3" aria-hidden="true" />
                           </a>
-                          <a href={steamLink(w)} target="_blank" rel="noreferrer" title="Open this skin on the Steam Community Market (Steam's new grouped UI may land on the skin rather than this exact wear)" className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-primary">
+                          <a href={steamLink(w)} target="_blank" rel="noreferrer" title="Open this skin on the Steam Community Market filtered to this wear and float limit" className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-primary">
                             Steam <ArrowTopRightOnSquareIcon className="h-3 w-3" aria-hidden="true" />
                           </a>
                         </div>

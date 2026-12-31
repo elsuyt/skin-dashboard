@@ -145,6 +145,24 @@
 .tg-odds { display: block; height: 4px; margin-top: 7px; border-radius: 4px; background: rgb(255 255 255 / 0.14); overflow: hidden; }
 .tg-odds i { display: block; height: 100%; border-radius: 4px; background: #e58bf0; transform-origin: left; transition: transform 0.35s var(--spring); }
 
+.tg-buyer { padding: 16px; margin-bottom: 12px; }
+.tg-buyer strong, .tg-buyer small { display: block; }
+.tg-buyer-top { display: flex; align-items: center; gap: 12px; }
+.tg-buyer-top strong { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+.tg-buyer-bar { display: block; height: 6px; margin-top: 12px; border-radius: 6px; background: rgb(255 255 255 / 0.14); overflow: hidden; }
+.tg-buyer-bar i { display: block; height: 100%; background: rgb(255 255 255 / 0.55); transform-origin: left; transition: transform 0.35s var(--spring); }
+.tg-buyer[data-on="true"] .tg-buyer-bar i { background: var(--up); }
+.tg-buyer-ask { margin-top: 14px; font-size: 15px; line-height: 1.45; }
+.tg-buyer-list { margin-top: 12px; font-variant-numeric: tabular-nums; }
+.tg-buyer-list li { display: flex; align-items: center; gap: 12px; min-height: 48px; border-top: 1px solid rgb(255 255 255 / 0.1); }
+.tg-buyer-list b { font-weight: 600; }
+.tg-buyer-list li > span:last-child { text-align: right; }
+.tg-switches button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 6px 0; background: none; border: 0; border-top: 1px solid rgb(255 255 255 / 0.1); text-align: left; }
+.tg-switches strong { font-weight: 600; }
+.tg-switches i { position: relative; flex: none; width: 50px; height: 30px; border-radius: 30px; background: rgb(255 255 255 / 0.2); transition: background-color 0.2s; }
+.tg-switches i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform 0.22s var(--spring); }
+.tg-switches [aria-checked="true"] i { background: #248a4b; }
+.tg-switches [aria-checked="true"] i::after { transform: translateX(20px); }
 .tg-steam-top { display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-bottom: 12px; }
 .tg-steam-top h2 { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
 .tg-steam-list { margin-top: 14px; }
